@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eegagent-mini"
+version = "0.1.0"
+description = "Minimal EEGAgent reproduction scaffold with Exploration and Reporting entrypoints."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "OpenAI Codex" }]
+dependencies = [
+  "mne>=1.8",
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+  "pyyaml>=6.0",
+  "jinja2>=3.1",
+  "typer>=0.12",
+  "rich>=13.7",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+  "openai>=1.30",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+eegagent-mini = "eegagent_mini.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

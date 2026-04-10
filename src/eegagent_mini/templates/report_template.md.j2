@@ -1,0 +1,37 @@
+# EEGAgent Mini Report
+
+## 1. File Information
+
+- File name: `{{ report.file_info.file_name }}`
+- File path: `{{ report.file_info.file_path }}`
+
+## 2. Recording Information
+
+- Sampling frequency: `{{ report.file_info.sfreq }} Hz`
+- Number of channels: `{{ report.file_info.n_channels }}`
+- Total recording duration: `{{ report.file_info.duration_sec }} sec`
+- Scanned duration: `{{ report.recording_info.scanned_duration_sec }} sec`
+- Window size: `{{ report.recording_info.window_sec }} sec`
+- Number of scanned windows: `{{ report.recording_info.n_windows }}`
+
+## 3. Background Activity Summary
+
+{{ report.background_activity_summary }}
+
+## 4. Exploration Summary
+
+{{ report.exploration_summary }}
+
+## 5. Possible Abnormal Findings
+
+{% if report.possible_abnormal_findings %}
+{% for finding in report.possible_abnormal_findings %}
+- `{{ finding.window_start_sec }}-{{ finding.window_end_sec }} sec` | `{{ finding.category }}` | {{ finding.summary }}
+{% endfor %}
+{% else %}
+- No windows met the current conservative flagging rules during this limited automated scan.
+{% endif %}
+
+## 6. Conclusion
+
+{{ report.conclusion }}

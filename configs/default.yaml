@@ -1,0 +1,12 @@
+# Default configuration placeholder for eegagent-mini.
+project_name: eegagent-mini
+data_dirs:
+  raw: data/raw
+  interim: data/interim
+  reports: data/reports
+llm:
+  enabled: true
+  api_key: ""
+  provider: openai-compatible
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  model: "qwen-coder-turbo-0919"
